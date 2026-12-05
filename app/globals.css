@@ -551,93 +551,6 @@ mark.ph {
   pointer-events: none;
 }
 
-/* chart leader lines (shared by the hero) */
-.leaders {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-  transform: translateZ(2px);
-}
-.leaders svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.leaders path {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.leaders path.halo {
-  stroke: var(--hero-ink);
-  stroke-width: 3;
-  stroke-opacity: 0.8;
-}
-.leaders circle.dot {
-  fill: var(--muscle);
-  stroke: var(--paper);
-  stroke-width: 2;
-}
-.leaders circle.ring-dot {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 1;
-}
-.leaders path,
-.leaders g circle,
-.leader-label {
-  opacity: 0;
-  transition: opacity 0.15s linear;
-}
-.leaders[data-show="1"] path {
-  opacity: 1;
-  transition: none;
-}
-.leaders[data-show="1"] g circle {
-  opacity: 1;
-  transition: opacity 0.4s var(--ease-out) calc(var(--i, 0) * 80ms);
-}
-.leaders[data-show="1"] .leader-label {
-  opacity: 1;
-  transition: opacity 0.5s var(--ease-out) calc(0.5s + var(--i, 0) * 90ms);
-}
-.leader-label {
-  position: absolute;
-  display: grid;
-  gap: 0.1rem;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  padding: 0.3rem 0.5rem;
-}
-.leader-label[data-side="l"] {
-  text-align: right;
-}
-.leader-link {
-  pointer-events: auto;
-  text-decoration: none;
-  color: var(--paper);
-  border-radius: 2px;
-  transition: background-color 0.25s var(--ease-out), color 0.25s;
-}
-.leader-link .label {
-  color: rgb(243 245 246 / 0.6);
-  font-size: 0.66rem;
-}
-.leader-link__name {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.leader-link:hover {
-  background: var(--muscle);
-}
-.leader-link:hover .label {
-  color: var(--paper);
-}
-
 .hero__foot {
   min-width: 0;
   display: grid;
@@ -713,10 +626,6 @@ mark.ph {
 }
 
 @media (max-width: 1100px) {
-  .leader-label,
-  .leaders svg {
-    display: none;
-  }
   .hero__foot {
     grid-template-columns: 1fr;
     justify-items: stretch;

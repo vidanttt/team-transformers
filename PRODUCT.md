@@ -34,7 +34,7 @@ Four programs, named by the user:
 
 - Stack: Next.js (existing App Router project), with Lenis smooth scrolling requested by the user.
 - The user explicitly asked for an intro animation on load, then the hero, an image carousel at the top, a bio/achievements section, then the programs.
-- Undecided: prices, program durations, WhatsApp number.
+- Undecided: prices.
 
 ## Brand Commitments
 
@@ -45,7 +45,7 @@ Four programs, named by the user:
 
 - Photos of the coach in `public/coach/` (web copies of the originals the user supplied in `public/`).
 - Athlete profile supplied by the user (Shivansh Sharma, athlete collaboration profile PDF): age 21, 7+ years in fitness, 4+ years competing, youngest UIBFF Pro Card holder, Level 2 Certified Advanced Physique Transformation Coach, studying a Bachelor's in Physiotherapy, moving from Men's Physique to Classic Physique, full 2022–2026 competition record, Instagram @shivansh_sh4rma. Titles are as supplied by the athlete.
-- Still missing: WhatsApp number, program prices and durations, height/weight, client counts, testimonials. Keep these as visible placeholders; never invent them.
+- Still missing: program prices, height/weight, client counts, testimonials. Keep these as visible placeholders; never invent them.
 
 ## Product Principles
 

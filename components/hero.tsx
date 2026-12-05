@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site, whatsappLink } from "@/lib/site";
@@ -10,12 +10,12 @@ import { scrollToTarget } from "./smooth-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** The four programs, pinned around the logo like labels on a chart plate. */
+/** The four programs, as quick links on tablet widths. */
 const callouts = [
-  { id: "consultation", letter: "A", name: "1-on-1 Consultation", x: 30, y: 30, side: "l" },
-  { id: "fat-to-fit", letter: "B", name: "Fat to Fit", x: 24, y: 66, side: "l" },
-  { id: "skinny-to-beast", letter: "C", name: "Skinny to Beast", x: 70, y: 30, side: "r" },
-  { id: "competition-prep", letter: "D", name: "Competition Prep", x: 76, y: 66, side: "r" },
+  { id: "consultation", letter: "A", name: "1-on-1 Consultation" },
+  { id: "fat-to-fit", letter: "B", name: "Fat to Fit" },
+  { id: "skinny-to-beast", letter: "C", name: "Skinny to Beast" },
+  { id: "competition-prep", letter: "D", name: "Competition Prep" },
 ] as const;
 
 const LOGO_W = 768;
@@ -26,10 +26,8 @@ export function Hero() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const leadersRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const footRef = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
 
   /* size the logo plate to the stage */
   useLayoutEffect(() => {
@@ -47,7 +45,6 @@ export function Hero() {
       }
       tilt.style.width = `${w}px`;
       tilt.style.height = `${h}px`;
-      setSize({ w, h });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -60,16 +57,12 @@ export function Hero() {
     const tilt = tiltRef.current;
     const stage = stageRef.current;
     const scroller = scrollRef.current;
-    const leaders = leadersRef.current;
-    if (!tilt || !stage || !scroller || !leaders) return;
+    if (!tilt || !stage || !scroller) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const head = headRef.current?.children ?? [];
     const foot = footRef.current?.children ?? [];
 
-    if (reduce) {
-      leaders.dataset.show = "1";
-      return;
-    }
+    if (reduce) return;
 
     gsap.set(tilt, { rotationX: 62, z: -420, opacity: 0, transformPerspective: 1600 });
     gsap.set([head, foot], { opacity: 0, y: 20 });
@@ -81,17 +74,6 @@ export function Hero() {
         opacity: 1,
         duration: 1.8,
         ease: "expo.out",
-        onComplete: () => {
-          leaders.dataset.show = "1";
-          leaders.querySelectorAll<SVGPathElement>("path").forEach((p) => {
-            const len = p.getTotalLength();
-            gsap.fromTo(
-              p,
-              { strokeDasharray: len, strokeDashoffset: len },
-              { strokeDashoffset: 0, duration: 0.9, ease: "power3.inOut" },
-            );
-          });
-        },
       });
       gsap.to(head, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08, delay: 0.3 });
       gsap.to(foot, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.1, delay: 0.7 });
@@ -141,7 +123,6 @@ export function Hero() {
     };
   }, []);
 
-  const gap = 110;
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     scrollToTarget(`#${id}`);
@@ -180,44 +161,6 @@ export function Hero() {
               <span className="logo3d__sheen" aria-hidden="true" />
             </div>
 
-            <div className="leaders hero__leaders" ref={leadersRef}>
-              {size.w > 0 && (
-                <svg aria-hidden="true">
-                  {callouts.map((c, i) => {
-                    const ax = (c.x / 100) * size.w;
-                    const ay = (c.y / 100) * size.h;
-                    const edge = c.side === "l" ? -gap + 4 : size.w + gap - 4;
-                    return (
-                      <g key={c.id} style={{ "--i": i } as React.CSSProperties}>
-                        <path className="halo" d={`M${ax},${ay} L${edge},${ay}`} />
-                        <path d={`M${ax},${ay} L${edge},${ay}`} />
-                        <circle className="ring-dot" cx={ax} cy={ay} r={8} />
-                        <circle className="dot" cx={ax} cy={ay} r={4} />
-                      </g>
-                    );
-                  })}
-                </svg>
-              )}
-              {callouts.map((c, i) => (
-                <a
-                  key={c.id}
-                  href={`#${c.id}`}
-                  onClick={go(c.id)}
-                  className="leader-label leader-link"
-                  data-side={c.side}
-                  style={
-                    {
-                      ...(c.side === "l" ? { right: `calc(100% + ${gap}px)` } : { left: `calc(100% + ${gap}px)` }),
-                      top: `${c.y}%`,
-                      "--i": i,
-                    } as unknown as React.CSSProperties
-                  }
-                >
-                  <span className="label">Program {c.letter}</span>
-                  <span className="leader-link__name">{c.name}</span>
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </div>

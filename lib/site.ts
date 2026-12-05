@@ -9,7 +9,7 @@ export const site = {
   coach: "Shivansh Sharma",
   city: "Jalandhar, Punjab",
   /** WhatsApp number in international format, digits only, e.g. "919876543210". */
-  whatsapp: "",
+  whatsapp: "919906171849", // +91 99061 71849
   /** Instagram handle without the @. */
   instagram: "shivansh_sh4rma",
 };
