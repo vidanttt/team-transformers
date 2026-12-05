@@ -31,7 +31,8 @@ export default function Home() {
             </h2>
             <div className="close__row">
               <p>
-                Tell him where you are starting from and which plate you want. He replies on WhatsApp.
+                Losing fat, building size or stepping on stage: whatever your goal, I&apos;ll be in your corner
+                until you reach it. Send me a message and let&apos;s start today.
               </p>
               <a
                 className="btn"
@@ -47,7 +48,7 @@ export default function Home() {
               <span className="footer__brand">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/brand/emblem.png" alt="" width={34} height={29} />
-                © {year} {site.name} · <Ph text={site.city} />, India
+                © {year} {site.name}
               </span>
               {site.instagram ? (
                 <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer">

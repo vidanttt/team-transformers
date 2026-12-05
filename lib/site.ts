@@ -175,7 +175,7 @@ export const programs: Program[] = [
     line: "From off-season to the stage, coached by someone who has stood there.",
     forWho: "Months of discipline for a few minutes under the lights. Make every second count.",
     duration: "16–24 weeks out",
-    where: "Online or at the gym",
+    where: "Online only",
     includes: [
       "Prep diet with weekly adjustments to the deadline",
       "Mandatory poses and routine coached",
