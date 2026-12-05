@@ -29,8 +29,8 @@ export const portrait = "/coach/01-on-stage.jpg";
 export const portraitAlt = "Shivansh Sharma on stage in posing trunks with competitor number 110, flexing his lats";
 
 export const bio = [
-  "I'm Shivansh Sharma, a competitive physique athlete and the youngest UIBFF Pro Card holder. I've spent 7+ years in fitness and 4+ years competing on national and international stages.",
-  "I've competed internationally as one of the youngest IFBB Men's Physique athletes, and now I'm moving into Classic Physique. Off stage, I'm a Level 2 Certified Advanced Physique Transformation Coach and I'm studying for a Bachelor's in Physiotherapy. Team Transformers is the method I use on myself, written down for you.",
+  "I'm Shivansh Sharma, a physique athlete and the youngest UIBFF Pro Card holder, with 7+ years in fitness and 4+ years of competing.",
+  "I've competed internationally in IFBB Men's Physique and I'm now moving into Classic Physique. I'm a Level 2 certified transformation coach, and I'm studying physiotherapy.",
 ];
 
 export const profile: { label: string; value: string }[] = [
@@ -93,6 +93,8 @@ export type Program = {
   duration: string;
   where: string;
   includes: string[];
+  /** When set, the visitor picks one of these as the duration. */
+  options?: string[];
   phases?: { control: string; list: Phase[] };
   message: string;
 };
@@ -104,7 +106,8 @@ export const programs: Program[] = [
     name: "1-on-1 Consultation",
     line: "One sitting. Your whole body read, start to finish.",
     forWho: "Anyone who wants an expert to look at where they are and tell them exactly what to change.",
-    duration: "[60] minutes",
+    duration: "30 or 60 minutes",
+    options: ["30 minutes", "60 minutes"],
     where: "In person or video call",
     includes: [
       "Posture, proportions and weak points assessed",
@@ -121,8 +124,9 @@ export const programs: Program[] = [
     name: "Fat to Fit",
     line: "Lose the fat. Keep the muscle. Learn to stay there.",
     forWho: "You carry more body fat than you want and every diet so far has come back.",
-    duration: "[12] weeks minimum",
-    where: "Online or at the gym",
+    duration: "12, 24 or 48 weeks",
+    options: ["12 weeks", "24 weeks", "48 weeks"],
+    where: "Online only",
     includes: [
       "Fat-loss diet built around food you already eat",
       "Training plan that protects muscle while cutting",
@@ -145,8 +149,9 @@ export const programs: Program[] = [
     name: "Skinny to Beast",
     line: "Eat like you mean it. Train like it counts. Fill out.",
     forWho: "You are thin, you struggle to gain weight, and the gym has not changed how you look.",
-    duration: "[16] weeks minimum",
-    where: "Online or at the gym",
+    duration: "12, 24 or 48 weeks",
+    options: ["12 weeks", "24 weeks", "48 weeks"],
+    where: "Online only",
     includes: [
       "Calorie-surplus plan you can actually finish every day",
       "Strength program with progressive overload tracked",
@@ -169,7 +174,7 @@ export const programs: Program[] = [
     name: "Competition Prep",
     line: "From off-season to the stage, coached by someone who has stood there.",
     forWho: "You are stepping on a bodybuilding or physique stage, for the first time or the next time.",
-    duration: "[16–24] weeks out",
+    duration: "16–24 weeks out",
     where: "Online or at the gym",
     includes: [
       "Prep diet with weekly adjustments to the deadline",

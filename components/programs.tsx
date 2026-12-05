@@ -58,6 +58,74 @@ function PhaseTape({ phases }: { phases: NonNullable<Program["phases"]> }) {
   );
 }
 
+function Plate({ p }: { p: Program }) {
+  const [pick, setPick] = useState(p.options?.[0] ?? "");
+  const message = pick ? `${p.message} Duration: ${pick}.` : p.message;
+
+  return (
+    <li className="plate" id={p.id}>
+      <span className="plate__letter display" aria-hidden="true">
+        {p.letter}
+      </span>
+      <div className="plate__main">
+        <h3 className="plate__name display">{p.name}</h3>
+        <p className="plate__line">{p.line}</p>
+        <p className="plate__for">{p.forWho}</p>
+        <dl className="plate__facts">
+          <div>
+            <dt className="label">Duration</dt>
+            <dd>
+              {p.options ? (
+                <span className="durations" role="radiogroup" aria-label={`${p.name} duration`}>
+                  {p.options.map((o) => (
+                    <label key={o} className="durations__opt">
+                      <input
+                        type="radio"
+                        name={`${p.id}-duration`}
+                        value={o}
+                        checked={pick === o}
+                        onChange={() => setPick(o)}
+                      />
+                      <span>{o}</span>
+                    </label>
+                  ))}
+                </span>
+              ) : (
+                <Ph text={p.duration} />
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt className="label">Where</dt>
+            <dd>{p.where}</dd>
+          </div>
+          <div>
+            <dt className="label">Fee</dt>
+            <dd>
+              <Ph text="[₹ on request]" />
+            </dd>
+          </div>
+        </dl>
+        <div className="plate__cta">
+          <a className="btn" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon />
+            Start {p.name}
+            {pick && <span className="btn__note">· {pick}</span>}
+          </a>
+        </div>
+      </div>
+      <div className="plate__side">
+        {p.phases && <PhaseTape phases={p.phases} />}
+        <ul className="includes" aria-label={`${p.name} includes`}>
+          {p.includes.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
 export function Programs() {
   const root = useRef<HTMLElement>(null);
 
@@ -93,57 +161,11 @@ export function Programs() {
           <h2 className="section__title display" id="programs-title">
             Pick your plate
           </h2>
-          <p className="section__note">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="tt-landmark" src="/brand/emblem.png" alt="" width={26} height={22} />
-            Four ways to work with him. Every one starts with a WhatsApp message.
-          </p>
         </div>
 
         <ol className="plates">
           {programs.map((p) => (
-            <li className="plate" key={p.id} id={p.id}>
-              <span className="plate__letter display" aria-hidden="true">
-                {p.letter}
-              </span>
-              <div className="plate__main">
-                <h3 className="plate__name display">{p.name}</h3>
-                <p className="plate__line">{p.line}</p>
-                <p className="plate__for">{p.forWho}</p>
-                <dl className="plate__facts">
-                  <div>
-                    <dt className="label">Duration</dt>
-                    <dd>
-                      <Ph text={p.duration} />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="label">Where</dt>
-                    <dd>{p.where}</dd>
-                  </div>
-                  <div>
-                    <dt className="label">Fee</dt>
-                    <dd>
-                      <Ph text="[₹ on request]" />
-                    </dd>
-                  </div>
-                </dl>
-                <div className="plate__cta">
-                  <a className="btn" href={whatsappLink(p.message)} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon />
-                    Start {p.name}
-                  </a>
-                </div>
-              </div>
-              <div className="plate__side">
-                {p.phases && <PhaseTape phases={p.phases} />}
-                <ul className="includes" aria-label={`${p.name} includes`}>
-                  {p.includes.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
+            <Plate key={p.id} p={p} />
           ))}
         </ol>
       </div>
