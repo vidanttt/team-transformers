@@ -29,12 +29,11 @@ export const portrait = "/coach/01-on-stage.jpg";
 export const portraitAlt = "Shivansh Sharma on stage in posing trunks with competitor number 110, flexing his lats";
 
 export const bio = [
-  "Shivansh Sharma is a competitive physique athlete and the youngest UIBFF Pro Card holder, with 7+ years in fitness and 4+ years on national and international stages.",
-  "He has competed internationally as one of the youngest IFBB Men's Physique athletes and is now moving into Classic Physique. Alongside the stage, he is a Level 2 Certified Advanced Physique Transformation Coach and is studying for a Bachelor's in Physiotherapy. Team Transformers is the method he uses on himself, written down for you.",
+  "I'm Shivansh Sharma, a competitive physique athlete and the youngest UIBFF Pro Card holder. I've spent 7+ years in fitness and 4+ years competing on national and international stages.",
+  "I've competed internationally as one of the youngest IFBB Men's Physique athletes, and now I'm moving into Classic Physique. Off stage, I'm a Level 2 Certified Advanced Physique Transformation Coach and I'm studying for a Bachelor's in Physiotherapy. Team Transformers is the method I use on myself, written down for you.",
 ];
 
 export const profile: { label: string; value: string }[] = [
-  { label: "Based in", value: "Jalandhar, Punjab" },
   { label: "Age", value: "21" },
   { label: "Years in fitness", value: "7+" },
   { label: "Years competing", value: "4+" },

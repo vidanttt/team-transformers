@@ -55,7 +55,7 @@ export function Specimen({ hasPortrait }: { hasPortrait: boolean }) {
           <p className="section__note">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="tt-landmark" src="/brand/emblem.png" alt="" width={26} height={22} />
-            UIBFF Pro Card holder. Before he coaches a body, he builds his own. This is the record.
+            UIBFF Pro Card holder. Before I coach a body, I build my own.
           </p>
         </div>
 
@@ -77,10 +77,6 @@ export function Specimen({ hasPortrait }: { hasPortrait: boolean }) {
                 </div>
               )}
             </div>
-            <figcaption className="portrait__cap label">
-              <span>Fig. 00</span>
-              <span>On stage, competitor 110</span>
-            </figcaption>
           </figure>
 
           <div>
