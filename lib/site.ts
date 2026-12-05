@@ -30,7 +30,7 @@ export const portraitAlt = "Shivansh Sharma on stage in posing trunks with compe
 
 export const bio = [
   "I'm Shivansh Sharma, a physique athlete and the youngest UIBFF Pro Card holder, with 7+ years in fitness and 4+ years of competing.",
-  "I've competed internationally in IFBB Men's Physique and I'm now moving into Classic Physique. I'm a Level 2 certified transformation coach, and I'm studying physiotherapy.",
+  "I've competed internationally in IFBB Men's Physique and I'm now moving into Classic Physique. I'm a Level 2 certified transformation coach, currently pursuing a Bachelor of Physiotherapy (BPT).",
 ];
 
 export const profile: { label: string; value: string }[] = [
@@ -108,7 +108,7 @@ export const programs: Program[] = [
     forWho: "Anyone who wants an expert to look at where they are and tell them exactly what to change.",
     duration: "30 or 60 minutes",
     options: ["30 minutes", "60 minutes"],
-    where: "In person or video call",
+    where: "Video call or phone call",
     includes: [
       "Posture, proportions and weak points assessed",
       "Your current training split reviewed and rewritten",
