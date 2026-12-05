@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site, whatsappLink } from "@/lib/site";
-import { WhatsAppIcon } from "./bits";
+import { ArrowIcon, WhatsAppIcon } from "./bits";
 import { scrollToTarget } from "./smooth-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -37,10 +37,12 @@ export function Hero() {
     const tilt = tiltRef.current;
     if (!stage || !tilt) return;
     const measure = () => {
+      // phones: let the logo run edge to edge of the screen
+      const maxW = window.innerWidth <= 640 ? document.documentElement.clientWidth : stage.clientWidth * 0.86;
       let h = Math.min(stage.clientHeight * 0.98, 760);
       let w = (h * LOGO_W) / LOGO_H;
-      if (w > stage.clientWidth * 0.86) {
-        w = stage.clientWidth * 0.86;
+      if (w > maxW) {
+        w = maxW;
         h = (w * LOGO_H) / LOGO_W;
       }
       tilt.style.width = `${w}px`;
@@ -230,7 +232,7 @@ export function Hero() {
           </p>
           <div className="plate__cta">
             <a
-              className="btn"
+              className="btn hero__wa"
               href={whatsappLink("Hi! I found Team Transformers and want to know more about coaching.")}
               target="_blank"
               rel="noopener noreferrer"
@@ -238,8 +240,13 @@ export function Hero() {
               <WhatsAppIcon />
               Message on WhatsApp
             </a>
-            <a className="textlink" href="#programs" onClick={go("programs")}>
+            <a className="textlink hero__see" href="#programs" onClick={go("programs")}>
               See the programs
+            </a>
+            {/* phones: the programs button takes the red slot */}
+            <a className="btn hero__see-btn" href="#programs" onClick={go("programs")}>
+              See the programs
+              <ArrowIcon />
             </a>
           </div>
         </div>
